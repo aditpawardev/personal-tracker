@@ -25,7 +25,7 @@ test("record progress with tick and +, reload, and it is still there", async ({ 
   await page.getByRole("button", { name: "Quantitative Aptitude", exact: true }).click();
   await page.getByRole("button", { name: "Record a study session for Number System (+1)" }).click();
   await page.getByRole("button", { name: "Add points to Number System" }).click();
-  await page.getByLabel("Points").fill("4");
+  await page.locator("#add-points").fill("4");
   await page.getByLabel("Note (optional)").fill("worked through 15 problems");
   await page.getByRole("button", { name: "Add points", exact: true }).click();
   await expect(page.getByText(/5\s*pts · 2 entries/).first()).toBeVisible();
@@ -41,7 +41,7 @@ test("history: edit and delete an entry, with undo", async ({ page }) => {
   await page.getByRole("button", { name: "Record a study session for Percentages (+1)" }).click();
   await page.getByRole("button", { name: "Study history of Percentages" }).click();
   await page.getByRole("button", { name: "Edit entry of 1 points" }).click();
-  await page.getByLabel("Points").fill("7");
+  await page.getByLabel("Points", { exact: true }).fill("7");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("+7")).toBeVisible();
   await page.getByRole("button", { name: "Delete entry of 7 points" }).click();
