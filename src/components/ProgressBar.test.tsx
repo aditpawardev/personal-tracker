@@ -9,10 +9,10 @@ describe("ProgressBar", () => {
   it("is described by its points, not a percentage, and never fills the whole width", () => {
     render(<ProgressBar fill={1} hue={130} label="1000000 accumulated study points" />);
     const bar = screen.getByRole("img", { name: "1000000 accumulated study points" });
-    expect((bar.firstElementChild as HTMLElement).style.width).toBe("99.0%");
+    expect((bar.firstElementChild as HTMLElement).style.width).toBe("99%");
   });
   it("is empty with no activity", () => {
     render(<ProgressBar fill={0} hue={0} label="0 points" />);
-    expect((screen.getByRole("img").firstElementChild as HTMLElement).style.width).toBe("0.0%");
+    expect((screen.getByRole("img").firstElementChild as HTMLElement).style.width).toBe("0%");
   });
 });

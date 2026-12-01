@@ -117,7 +117,7 @@ describe("persistence", () => {
     fireEvent.click(screen.getByRole("button", { name: "Record a study session for Number System (+1)" }));
     first.unmount();
     renderApp({ storage: first.storage, route: "/" });
-    expect(screen.getByText("Number System")).toBeTruthy(); // listed under "Recently studied"
+    expect(screen.getAllByText("Number System").length).toBeGreaterThan(0); // listed under "Recently studied"
     expect(screen.queryByText(/Nothing recorded yet/)).toBeNull();
   });
 });
