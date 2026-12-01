@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+# Never commit exported progress backups or the private source documents
+placement-tracker-backup-*.json
+*.backup.json
+sources/*.docx
+.DS_Store

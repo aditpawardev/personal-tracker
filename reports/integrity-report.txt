@@ -1,0 +1,97 @@
+=== SYLLABUS INTEGRITY REPORT ===
+docx : indexing___1_.docx  sha256 99d931ded96ef2dc…
+brief: brief-section7.md  sha256 b59185726dddfc00…
+
+-- A. Provenance
+[PASS] JSON records the current docx hash
+[PASS] JSON records the current brief hash
+
+-- B. Hidden-content scan of the docx (raw XML)
+[PASS] docx has no tables  — found 0
+[PASS] docx has no text boxes  — found 0
+[PASS] docx has no content controls  — found 0
+[PASS] docx has no hidden text  — found 0
+[PASS] docx has no tracked insertions  — found 0
+[PASS] docx has no tracked deletions  — found 0
+[PASS] docx has no comments part  — found 0
+[PASS] docx has no footnotes part  — found 0
+
+-- C. Raw docx inventory
+   paragraphs 758, non-empty 755, headings 47, list items 675, other text 33
+[PASS] every list item is a flat level-0 bullet (no nesting)
+[PASS] paragraph inventory adds up
+[PASS] heading names are unique in the docx
+
+-- D. Nothing dropped or invented (docx paragraph accounting)
+[PASS] docx headings == JSON topics + groups  — 47 vs 44+3
+[PASS] docx list items == JSON subtopics (docx-sourced sections)  — 675 vs 675
+[PASS] docx label/note paragraphs == JSON labels + notes (exact text multiset)  — 33 vs 33
+
+-- E. Per-heading comparison, raw docx vs JSON (names, order, labels, notes)
+[PASS] every docx heading, item, label and note matches the JSON  — 47 headings / 675 items compared
+[PASS] topic/group order in JSON equals docx order
+[PASS] only the leading numbering prefix was removed from headings
+[PASS] no stray leading/trailing/double/non-breaking spaces in docx text  — 0 paragraphs: []
+
+-- F. Expected structure (hard-coded counts, names, labels, groups)
+[PASS] section ids and names/order
+[PASS] aptitude: topic names, subtopic counts and source labels  — 8 topics / 144 subtopics
+[PASS] aptitude: no groups
+[PASS] dsa: topic names, subtopic counts and source labels  — 18 topics / 268 subtopics
+[PASS] dsa: no groups
+[PASS] gk: topic names, subtopic counts and source labels  — 4 topics / 47 subtopics
+[PASS] gk: no groups
+[PASS] tech-interview: topic names, subtopic counts and source labels  — 18 topics / 263 subtopics
+[PASS] tech-interview: group membership of every topic
+[PASS] tech-interview: group labels
+[PASS] grand totals 4 / 48 / 722  — 4 sections, 48 main topics, 722 subtopics
+
+-- G. Cross-check against the original brief (Section 7)
+[PASS] Aptitude + DSA match the brief name-for-name (except approved topic-name diffs)
+   approved topic-name differences (docx wording used): [('Binary Search Trees (BST)', 'Binary Search Trees'), ('Dynamic Programming (DP)', 'Dynamic Programming')]
+[PASS] GK matches the brief exactly (4 categories / 47 subtopics)
+
+-- H. Hierarchy, IDs and data hygiene
+[PASS] exactly three trackable levels (Section → Main topic → Subtopic); groups hold no subtopics  — []
+[PASS] no editable-priority field exists in the syllabus data (source labels only)
+[PASS] all IDs unique  — 777 ids
+[PASS] IDs nest under their parent IDs  — []
+[PASS] every topic's groupId points at a real group in its section
+[PASS] no empty names, stray whitespace, double spaces or control characters  — []
+
+=== REVIEW FLAGS (informational — nothing was changed) ===
+1. Repeated word inside one name (9): possible source typos, kept verbatim
+     Searching and Sorting → 'Lower Bound and Upper Bound'  repeated: ['bound']
+     Trees and Binary Trees → 'Trees and Binary Trees'  repeated: ['trees']
+     Trees and Binary Trees → 'Top View and Bottom View'  repeated: ['view']
+     Advanced Data Structures and Algorithms → 'Fenwick Tree (Binary Indexed Tree)'  repeated: ['tree']
+     DBMS (Database Management Systems) → 'Keys (Primary, Foreign, Candidate, Foreign, Composite)'  repeated: ['foreign']
+     Operating Systems → 'User Mode and Kernel Mode'  repeated: ['mode']
+     SQL and Database Practice → 'UNION and UNION ALL'  repeated: ['union']
+     SQL and Database Practice → 'ROW_NUMBER, RANK and DENSE_RANK'  repeated: ['rank']
+     HR Interview Questions → 'Short-Term and Long-Term Goals'  repeated: ['term']
+2. Names/labels/notes containing non-ASCII characters (5), kept verbatim:
+     'Java – Primary interview language'  chars: '–'
+     'P1 – Essential'  chars: '–'
+     'P2 – Important'  chars: '–'
+     'P3 – Advanced'  chars: '–'
+     'Python – Secondary / AI-ML language'  chars: '–'
+3. Numbering prefixes found on headings (checked for gaps):
+     Aptitude (H2): numbers [1, 2, 3, 4, 5, 6, 7, 8] → missing none
+     DSA (H1): numbers [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18] → missing none
+     Tech & Interview H2: numbers [2, 3, 4, 5, 6, 7, 8, 9] → missing [1]
+4. Heading missing in the docx: the numbering starts at '2.' and the first four topics ['DBMS (Database Management Systems)', 'Operating Systems', 'Computer Networks', 'Object-Oriented Programming'] have no section heading. No name was invented; they have no group heading.
+5. Topics with more than one source label: ['Dynamic Programming (DP)'] — 'Advanced' is kept as a second read-only label.
+6. DSA topics without a P1/P2/P3 label: ['Programming Fundamentals'] (it has an explanatory note instead).
+7. Notes written in the second person (6) — will appear in a PUBLIC repo; review wording:
+     [Programming Fundamentals] Before DSA, make sure you understand these concepts.
+     [SQL and Database Practice] Even if you study DBMS theory, you need practical SQL skills.
+     [Projects and Practical Development] You already have projects such as Secure File Storage and AI Crop Disease Detection. The next step is to make 
+     [Projects and Practical Development] Most importantly: Be able to explain every technology and implementation you mention on your resume.
+     [Programming Languages] You should have one primary interview language and one secondary language.
+     [AI / ML Specialization] You don't need to master this entire section before applying to general IT roles. But it will help differentia
+8. Subtopic names that appear under more than one parent: 31 distinct names (66 nodes). Kept as independent entries with distinct IDs, as agreed.
+     Aggregate Functions ×2; Arrays and Strings ×2; Classes and Objects ×3; Client-Server Architecture ×2; Computer Fundamentals ×2; Conditional Statements ×2; Conflict Resolution ×2; Constructors ×2; Data Sufficiency ×2; Database Design ×2; Deadlocks ×2; Exception Handling ×3; Functions ×2; Inequalities ×2; Inheritance ×2; Insertion and Deletion ×2; Interfaces ×2; Kth Largest Element ×3; Kth Smallest Element ×3; Longest Substring Without Repeating Characters ×2; Loops ×2; Matplotlib ×2; Mean, Median and Mode ×2; NumPy ×2; Operators ×2; Pandas ×2; Polymorphism ×2; Probability ×2; SQL Fundamentals ×2; Strongly Connected Components ×2; Subqueries ×2
+9. Section names 'Aptitude', 'DSA / LeetCode', 'General Knowledge & Technical Knowledge' come from the brief's navigation list; 'Technical & Interview Prep' was specified by you. The docx has no section titles.
+
+RESULT: ALL CHECKS PASSED
